@@ -56,7 +56,9 @@ def fetch_latest_eval_cached(base_url: str) -> dict | None:
 def _copy_button_html(text: str, mode: ThemeMode) -> str:
     """One-click copy icon (Streamlit has no native clipboard button)."""
     color = "#475569" if mode == "light" else "#cbd5e1"
+    # margin:0 + overflow:hidden: otherwise the tiny iframe shows scrollbars on Windows/Linux.
     return f"""
+<style>html,body{{margin:0;padding:0;overflow:hidden;background:transparent}}</style>
 <button id="c" title="Copy answer" style="all:unset;cursor:pointer;width:32px;height:32px;
   display:flex;align-items:center;justify-content:center;border-radius:8px;color:{color}">
   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
