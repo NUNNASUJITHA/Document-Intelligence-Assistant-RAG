@@ -9,6 +9,7 @@ Executive dual-mode (Dark / Light) workspace built for speed (@st.fragment) and 
 
 from __future__ import annotations
 
+import json
 import sys
 from pathlib import Path
 
@@ -52,6 +53,29 @@ def fetch_latest_eval_cached(base_url: str) -> dict | None:
     return get_api_client(base_url).get_latest_evaluation()
 
 
+def _copy_button_html(text: str, mode: ThemeMode) -> str:
+    """One-click copy icon (Streamlit has no native clipboard button)."""
+    color = "#475569" if mode == "light" else "#cbd5e1"
+    return f"""
+<button id="c" title="Copy answer" style="all:unset;cursor:pointer;width:32px;height:32px;
+  display:flex;align-items:center;justify-content:center;border-radius:8px;color:{color}">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+    stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/>
+    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+</button>
+<script>
+const b = document.getElementById("c"), txt = {json.dumps(text).replace("</", "<\\/")};
+b.onmouseenter = () => b.style.background = "rgba(148,163,184,.18)";
+b.onmouseleave = () => b.style.background = "transparent";
+b.onclick = async () => {{
+  try {{ await navigator.clipboard.writeText(txt); }}
+  catch (e) {{ const t = document.createElement("textarea"); t.value = txt;
+    document.body.appendChild(t); t.select(); document.execCommand("copy"); t.remove(); }}
+  b.innerHTML = "&#10003;"; setTimeout(() => location.reload(), 1200);
+}};
+</script>"""
+
+
 def init_state() -> None:
     defaults = {
         "backend_url": DEFAULT_BACKEND_URL,
@@ -61,6 +85,7 @@ def init_state() -> None:
         "eval_report_by_doc": {},
         "pending_question": None,
         "last_auto_indexed_file": None,
+        "answer_seq": 0,
     }
     for key, val in defaults.items():
         if key not in st.session_state:
@@ -381,6 +406,8 @@ def render_qa_workspace(
                     openai_api_key=api_key_val or None,
                 )
                 doc_hist = st.session_state["chat_history_by_doc"].setdefault(doc["doc_id"], [])
+                st.session_state["answer_seq"] += 1
+                resp["answer_id"] = st.session_state["answer_seq"]
                 doc_hist.insert(0, resp)
                 st.session_state["selected_history_idx"] = 0
             except Exception as exc:
@@ -391,6 +418,41 @@ def render_qa_workspace(
             idx = min(st.session_state["selected_history_idx"], len(history) - 1)
             current = history[idx]
             st.html(render_answer_card_html(current, mode=theme_mode))
+
+            # Answer toolbar: copy · like · dislike · regenerate (feedback: 1 = 👍, 0 = 👎).
+            aid = current.get("answer_id", idx)
+            with st.container(horizontal=True, gap="small", vertical_alignment="center"):
+                st.iframe(_copy_button_html(current["answer"], theme_mode), height=34, width=40)
+                for value, icon, tip in ((1, "thumb_up", "Helpful"), (0, "thumb_down", "Not helpful")):
+                    if st.button(
+                        "",
+                        icon=f":material/{icon}:",
+                        type="primary" if current.get("feedback") == value else "tertiary",
+                        help=tip,
+                        key=f"fb_{value}_{aid}",
+                    ):
+                        # Clicking the selected thumb again clears the rating.
+                        current["feedback"] = None if current.get("feedback") == value else value
+                        if current["feedback"] is not None:
+                            st.toast(f"Thanks — marked as {tip.lower()}.", icon=f":material/{icon}:")
+                        st.rerun(scope="fragment")
+                if st.button("", icon=":material/refresh:", type="tertiary", help="Regenerate", key=f"regen_{aid}"):
+                    try:
+                        with st.spinner("Regenerating..."):
+                            new_resp = client.query(
+                                doc_id=doc["doc_id"],
+                                question=current["question"],
+                                top_k=k_val,
+                                similarity_threshold=threshold_val,
+                                llm_provider=llm_mode,
+                                openai_api_key=api_key_val or None,
+                            )
+                        st.session_state["answer_seq"] += 1
+                        new_resp["answer_id"] = st.session_state["answer_seq"]
+                        history[idx] = new_resp
+                        st.rerun(scope="fragment")
+                    except Exception as exc:
+                        st.error(str(exc), icon=":material/error:")
 
             if len(history) > 1:
                 with st.expander(f"Query history ({len(history)})", icon=":material/history:"):
