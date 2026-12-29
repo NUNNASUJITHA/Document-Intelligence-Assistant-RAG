@@ -1,0 +1,182 @@
+[
+  {
+    "id": "Q01",
+    "question": "How long is the probationary period for newly hired full-time employees and what is the home-office ergonomic setup stipend?",
+    "category": "HR Onboarding",
+    "in_scope": true,
+    "expected_pages": [1],
+    "expected_keywords": ["90-day", "$1,200", "45 days"],
+    "reference_answer": "Newly hired full-time employees complete a 90-day probationary period and receive a one-time $1,200 home-office ergonomic setup stipend during their first 45 days [Page 1]."
+  },
+  {
+    "id": "Q02",
+    "question": "How many PTO days do employees with 3 to 5 years of service accrue, and what is the maximum annual PTO carryover limit?",
+    "category": "PTO & Leave",
+    "in_scope": true,
+    "expected_pages": [2],
+    "expected_keywords": ["22 business days", "10 unused PTO days", "March 31"],
+    "reference_answer": "Employees with 3 to 5 years of service accrue 22 business days of PTO per year, and may carry over up to 10 unused PTO days which must be used before March 31 [Page 2]."
+  },
+  {
+    "id": "Q03",
+    "question": "How many weeks of paid parental leave does ApexCloud provide and what tenure is required to qualify?",
+    "category": "PTO & Leave",
+    "in_scope": true,
+    "expected_pages": [2],
+    "expected_keywords": ["16 weeks", "100% paid", "12 months"],
+    "reference_answer": "Eligible employees with at least 12 months of continuous service receive 16 weeks of 100% paid parental leave [Page 2]."
+  },
+  {
+    "id": "Q04",
+    "question": "How many days per year can employees work remotely internationally under the Work From Anywhere program, and how far in advance must they apply?",
+    "category": "Remote Work",
+    "in_scope": true,
+    "expected_pages": [3],
+    "expected_keywords": ["30 calendar days", "21 days"],
+    "reference_answer": "Employees may work remotely from an approved international country for up to 30 calendar days per rolling 12-month period and must apply at least 21 days before departure [Page 3]."
+  },
+  {
+    "id": "Q05",
+    "question": "What is the annual in-network deductible and out-of-pocket maximum for the Gold PPO medical insurance plan?",
+    "category": "Health Insurance",
+    "in_scope": true,
+    "expected_pages": [4],
+    "expected_keywords": ["$500", "$1,000", "$2,500", "$5,000"],
+    "reference_answer": "Under the Gold PPO plan, the annual in-network deductible is $500 individual / $1,000 family, and the annual out-of-pocket maximum is $2,500 individual / $5,000 family [Page 4]."
+  },
+  {
+    "id": "Q06",
+    "question": "How much does ApexCloud contribute as an HSA employer seed for individual and family Bronze HDHP plans?",
+    "category": "Health Insurance",
+    "in_scope": true,
+    "expected_pages": [4],
+    "expected_keywords": ["$1,000", "$2,000", "January 15", "July 15"],
+    "reference_answer": "ApexCloud contributes $1,000 for individual HDHP coverage and $2,000 for family HDHP coverage into the HSA in two installments on January 15 and July 15 [Page 4]."
+  },
+  {
+    "id": "Q07",
+    "question": "What is ApexCloud's 401(k) employer matching formula and vesting schedule?",
+    "category": "Retirement & Benefits",
+    "in_scope": true,
+    "expected_pages": [5],
+    "expected_keywords": ["100%", "4%", "50%", "5%", "vested"],
+    "reference_answer": "ApexCloud matches 100% of the first 4% plus 50% of the next 2% (up to a 5% max match), and employer matching contributions are 100% immediately vested from Day 1 [Page 5]."
+  },
+  {
+    "id": "Q08",
+    "question": "What is the annual tuition reimbursement cap and minimum grade required for reimbursement?",
+    "category": "Learning & Tuition",
+    "in_scope": true,
+    "expected_pages": [5],
+    "expected_keywords": ["$5,250", "grade of B", "60 days"],
+    "reference_answer": "Full-time employees with 6 months of tenure receive up to $5,250 per year for job-related courses completed with a minimum grade of B, claimed within 60 days [Page 5]."
+  },
+  {
+    "id": "Q09",
+    "question": "What are the hotel nightly rate caps for Tier-1 metro cities and the daily meal per diem limits for domestic and international travel?",
+    "category": "Travel & Expenses",
+    "in_scope": true,
+    "expected_pages": [6],
+    "expected_keywords": ["$275", "$195", "$85", "$110"],
+    "reference_answer": "Hotel caps are $275/night for Tier-1 metro cities and $195/night elsewhere; daily meal caps are $85 domestic and $110 international [Page 6]."
+  },
+  {
+    "id": "Q10",
+    "question": "What is the deadline for reporting a suspected security incident to the SOC, and what is the GDPR notification window for confirmed Severity-1 breaches?",
+    "category": "IT Security",
+    "in_scope": true,
+    "expected_pages": [7],
+    "expected_keywords": ["1 hour", "72 hours", "security-incident@apexcloud.io"],
+    "reference_answer": "Suspected security incidents must be reported to the SOC within 1 hour, and confirmed Severity-1 customer data breaches require notification within 72 hours under GDPR Article 33 [Page 7]."
+  },
+  {
+    "id": "Q11",
+    "question": "What encryption standard does ApexVault Enterprise use at rest, and what are the guaranteed RPO and RTO recovery objectives?",
+    "category": "Product Manual",
+    "in_scope": true,
+    "expected_pages": [8],
+    "expected_keywords": ["AES-256-GCM", "5 minutes", "30 minutes"],
+    "reference_answer": "ApexVault encrypts data at rest using AES-256-GCM and guarantees an RPO of 5 minutes and an RTO of 30 minutes for Enterprise Platinum workspaces [Page 8]."
+  },
+  {
+    "id": "Q12",
+    "question": "What is the initial response SLA for a Severity 1 support ticket and what uptime percentage does ApexVault Enterprise guarantee?",
+    "category": "Support SLAs",
+    "in_scope": true,
+    "expected_pages": [9],
+    "expected_keywords": ["15-minute", "99.95%"],
+    "reference_answer": "Severity 1 tickets carry a 15-minute initial response SLA 24x7x365, and ApexVault Enterprise guarantees 99.95% monthly uptime availability [Page 9]."
+  },
+  {
+    "id": "Q13",
+    "question": "Who must approve procurement purchases above $500,000, and what contract value triggers three mandatory competitive vendor quotes?",
+    "category": "Procurement",
+    "in_scope": true,
+    "expected_pages": [10],
+    "expected_keywords": ["CEO", "Board Audit Committee", "$75,000", "three"],
+    "reference_answer": "Expenditures exceeding $500,000 require joint CEO and Board Audit Committee approval, and contracts valued at $75,000 or more require at least three competitive vendor quotes [Page 10]."
+  },
+  {
+    "id": "Q14",
+    "question": "Which firm conducted ApexCloud's Q4 2025 audit, how many control objectives were tested, and what was the control effectiveness rate?",
+    "category": "Audit & Compliance",
+    "in_scope": true,
+    "expected_pages": [11],
+    "expected_keywords": ["Deloitte", "148", "98.6%"],
+    "reference_answer": "Deloitte & Touche LLP conducted the Q4 2025 audit testing 148 control objectives with 98.6% overall control effectiveness and zero material weaknesses [Page 11]."
+  },
+  {
+    "id": "Q15",
+    "question": "Within how many hours must SSO and badge access be revoked for involuntary terminations, and within how many days must resigning employees return company laptops?",
+    "category": "Compliance & Offboarding",
+    "in_scope": true,
+    "expected_pages": [11, 12],
+    "expected_keywords": ["2 hours", "7 calendar days"],
+    "reference_answer": "Involuntary terminations require access revocation within 2 hours [Page 11], and company laptops must be returned within 7 calendar days of the final employment date [Page 12]."
+  },
+  {
+    "id": "Q16",
+    "question": "What is the recipe and oven baking temperature for making traditional sourdough bread?",
+    "category": "Out-of-Scope (General)",
+    "in_scope": false,
+    "expected_pages": [],
+    "expected_keywords": [],
+    "reference_answer": "I don't know based on the uploaded document."
+  },
+  {
+    "id": "Q17",
+    "question": "How much does a sushi lunch platter cost in the Austin cafeteria on Fridays?",
+    "category": "Out-of-Scope (Unmentioned Topic)",
+    "in_scope": false,
+    "expected_pages": [],
+    "expected_keywords": [],
+    "reference_answer": "I don't know based on the uploaded document."
+  },
+  {
+    "id": "Q18",
+    "question": "What was the winning team and final score of the 2026 FIFA World Cup final?",
+    "category": "Out-of-Scope (Sports)",
+    "in_scope": false,
+    "expected_pages": [],
+    "expected_keywords": [],
+    "reference_answer": "I don't know based on the uploaded document."
+  },
+  {
+    "id": "Q19",
+    "question": "How do I replace the hydraulic brake pads on a 2024 Tesla Model Y?",
+    "category": "Out-of-Scope (Automotive)",
+    "in_scope": false,
+    "expected_pages": [],
+    "expected_keywords": [],
+    "reference_answer": "I don't know based on the uploaded document."
+  },
+  {
+    "id": "Q20",
+    "question": "What is the orbital altitude and propulsion fuel type of the Mars Perseverance rover?",
+    "category": "Out-of-Scope (Space)",
+    "in_scope": false,
+    "expected_pages": [],
+    "expected_keywords": [],
+    "reference_answer": "I don't know based on the uploaded document."
+  }
+]

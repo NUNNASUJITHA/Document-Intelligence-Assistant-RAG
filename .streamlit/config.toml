@@ -1,0 +1,158 @@
+# =============================================================================
+# Document Intelligence Assistant — Executive Dual-Mode Design System
+# Restrained Slate + Indigo Pastel palette (Dark & Light via ⋮ -> Settings)
+# =============================================================================
+
+[theme]
+font = "'Inter':https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+headingFont = "'Inter':https://fonts.googleapis.com/css2?family=Inter:wght@600;700&display=swap"
+codeFont = "'JetBrains Mono':https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap"
+baseFontSize = 14
+baseFontWeight = 400
+headingFontSizes = ["26px", "20px", "16px", "14px", "13px", "12px"]
+headingFontWeights = [600, 600, 600, 600, 500, 500]
+metricValueFontSize = "1.65rem"
+metricValueFontWeight = 600
+baseRadius = "10px"
+buttonRadius = "8px"
+linkUnderline = false
+paddingTop = "1rem"
+paddingBottom = "2rem"
+
+# -----------------------------------------------------------------------------
+# DARK MODE — Refined Dusk Slate & Soft Indigo
+# -----------------------------------------------------------------------------
+[theme.dark]
+primaryColor = "#6366F1"
+backgroundColor = "#11131C"
+secondaryBackgroundColor = "#181B27"
+textColor = "#E6E8F0"
+linkColor = "#A5B4FC"
+borderColor = "#272B3D"
+codeBackgroundColor = "#1E2233"
+codeTextColor = "#C7D2FE"
+
+blueColor = "#7DD3FC"
+blueBackgroundColor = "#162638"
+blueTextColor = "#BAE6FD"
+
+greenColor = "#6EE7B7"
+greenBackgroundColor = "#132D27"
+greenTextColor = "#A7F3D0"
+
+violetColor = "#A5B4FC"
+violetBackgroundColor = "#202342"
+violetTextColor = "#C7D2FE"
+
+orangeColor = "#FDBA74"
+orangeBackgroundColor = "#33251B"
+orangeTextColor = "#FED7AA"
+
+redColor = "#FDA4AF"
+redBackgroundColor = "#331C24"
+redTextColor = "#FECDD3"
+
+yellowColor = "#FDE047"
+yellowBackgroundColor = "#302A18"
+yellowTextColor = "#FEF08A"
+
+grayColor = "#94A3B8"
+grayBackgroundColor = "#1E2233"
+grayTextColor = "#CBD5E1"
+
+chartCategoricalColors = [
+    "#818CF8",
+    "#34D399",
+    "#60A5FA",
+    "#A78BFA",
+    "#FBBF24",
+    "#F472B6",
+    "#94A3B8",
+]
+dataframeBorderColor = "#272B3D"
+dataframeHeaderBackgroundColor = "#1C2030"
+dataframeHeaderTextColor = "#CBD5E1"
+
+[theme.dark.sidebar]
+backgroundColor = "#0D0F17"
+secondaryBackgroundColor = "#161925"
+textColor = "#E6E8F0"
+borderColor = "#222638"
+primaryColor = "#6366F1"
+linkColor = "#A5B4FC"
+codeBackgroundColor = "#1C2030"
+codeTextColor = "#C7D2FE"
+paddingTop = "0.75rem"
+paddingBottom = "1.5rem"
+
+# -----------------------------------------------------------------------------
+# LIGHT MODE — Clean Porcelain Slate & Refined Indigo
+# -----------------------------------------------------------------------------
+[theme.light]
+primaryColor = "#4F46E5"
+backgroundColor = "#FAFAFC"
+secondaryBackgroundColor = "#F2F4F8"
+textColor = "#0F172A"
+linkColor = "#4338CA"
+borderColor = "#E2E6F0"
+codeBackgroundColor = "#EEF1F8"
+codeTextColor = "#3730A3"
+
+blueColor = "#2563EB"
+blueBackgroundColor = "#EFF6FF"
+blueTextColor = "#1E40AF"
+
+greenColor = "#059669"
+greenBackgroundColor = "#ECFDF5"
+greenTextColor = "#065F46"
+
+violetColor = "#4F46E5"
+violetBackgroundColor = "#EEF2FF"
+violetTextColor = "#3730A3"
+
+orangeColor = "#D97706"
+orangeBackgroundColor = "#FFFBEB"
+orangeTextColor = "#92400E"
+
+redColor = "#E11D48"
+redBackgroundColor = "#FFF1F2"
+redTextColor = "#9F1239"
+
+yellowColor = "#CA8A04"
+yellowBackgroundColor = "#FEFCE8"
+yellowTextColor = "#854D0E"
+
+grayColor = "#64748B"
+grayBackgroundColor = "#F1F5F9"
+grayTextColor = "#334155"
+
+chartCategoricalColors = [
+    "#6366F1",
+    "#10B981",
+    "#3B82F6",
+    "#8B5CF6",
+    "#F59E0B",
+    "#EC4899",
+    "#64748B",
+]
+dataframeBorderColor = "#E2E6F0"
+dataframeHeaderBackgroundColor = "#F1F3F9"
+dataframeHeaderTextColor = "#334155"
+
+[theme.light.sidebar]
+backgroundColor = "#F4F5FA"
+secondaryBackgroundColor = "#EAEBF4"
+textColor = "#0F172A"
+borderColor = "#E2E5F0"
+primaryColor = "#4F46E5"
+linkColor = "#4338CA"
+codeBackgroundColor = "#E7E9F5"
+codeTextColor = "#3730A3"
+paddingTop = "0.75rem"
+paddingBottom = "1.5rem"
+
+[client]
+toolbarMode = "viewer"
+
+[browser]
+gatherUsageStats = false
